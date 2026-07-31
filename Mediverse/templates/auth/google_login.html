@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Google Login - MediVerse{% endblock %}
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="{{ url_for('auth.patient_login') }}" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <div class="auth-icon">
+                    <i class="fab fa-google"></i>
+                </div>
+                <h2>Continue with Google</h2>
+                <p>Link your Google account to MediVerse</p>
+            </div>
+
+            <div class="google-setup-info">
+                <div class="info-card">
+                    <i class="fas fa-info-circle"></i>
+                    <h4>Google OAuth Setup Required</h4>
+                    <p>To enable Google login, you need to:</p>
+                    <ol>
+                        <li>Go to <a href="https://console.cloud.google.com" target="_blank">Google Cloud Console</a></li>
+                        <li>Create a new project or select existing</li>
+                        <li>Enable Google+ API</li>
+                        <li>Create OAuth 2.0 credentials</li>
+                        <li>Add authorized redirect URIs:
+                            <code>http://localhost:5000/auth/google/callback</code>
+                        </li>
+                        <li>Set environment variables:
+                            <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="demo-info">
+                    <p><i class="fas fa-laptop"></i> For demo purposes, you can:</p>
+                    <a href="{{ url_for('auth.patient_register') }}" class="btn-demo">
+                        <i class="fas fa-user-plus"></i> Create an Account Instead
+                    </a>
+                    <a href="{{ url_for('auth.patient_login') }}" class="btn-demo secondary">
+                        <i class="fas fa-phone"></i> Login with Phone
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.auth-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4285F4 0%, #34A853 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    font-family: 'Poppins', sans-serif;
+}
+.auth-container { width: 100%; max-width: 500px; }
+.auth-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.auth-header { text-align: center; margin-bottom: 2rem; position: relative; }
+.back-btn { position: absolute; left: 0; top: 0; color: #7f8c8d; font-size: 1.2rem; }
+.back-btn:hover { color: #2c3e50; }
+.auth-icon { font-size: 3.5rem; margin-bottom: 1rem; color: #4285F4; }
+.auth-header h2 { font-weight: 700; color: #2c3e50; margin-bottom: 0.3rem; }
+.auth-header p { color: #7f8c8d; font-size: 0.9rem; }
+.google-setup-info { margin-top: 1.5rem; }
+.info-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #4285F4;
+}
+.info-card i { font-size: 1.5rem; color: #4285F4; margin-bottom: 0.5rem; }
+.info-card h4 { font-size: 1rem; font-weight: 600; color: #2c3e50; margin-bottom: 1rem; }
+.info-card p { color: #7f8c8d; font-size: 0.85rem; }
+.info-card ol { padding-left: 1.2rem; }
+.info-card li { color: #7f8c8d; font-size: 0.85rem; margin-bottom: 0.5rem; }
+.info-card code {
+    display: block;
+    background: #e9ecef;
+    padding: 0.5rem;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+    word-break: break-all;
+}
+.demo-info { text-align: center; }
+.demo-info p { color: #7f8c8d; font-size: 0.9rem; margin-bottom: 1rem; }
+.demo-info p i { color: #4285F4; }
+.btn-demo {
+    display: block;
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+    margin-bottom: 0.8rem;
+}
+.btn-demo:not(.secondary) {
+    background: #4285F4;
+    color: #fff;
+}
+.btn-demo.secondary {
+    background: #f8f9fa;
+    color: #2c3e50;
+    border: 2px solid #e0e0e0;
+}
+.btn-demo:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+@media (max-width: 480px) { .auth-card { padding: 1.8rem; } }
+</style>
+{% endblock %}
+

@@ -1,0 +1,228 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Record Detail - MediVerse{% endblock %}
+{% block content %}
+<div class="detail-page">
+    <a href="{{ url_for('dashboard.records') }}" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Back to Records
+    </a>
+
+    <div class="detail-card">
+        <div class="detail-header">
+            <div class="detail-hospital-info">
+                <h2><i class="fas fa-hospital"></i> {{ record.hospital or 'General Hospital' }}</h2>
+                <p class="detail-date">
+                    <i class="fas fa-calendar-alt"></i> {{ record.recorded_at.strftime('%B %d, %Y at %I:%M %p') }}
+                </p>
+                <p class="detail-doctor">
+                    <i class="fas fa-user-md"></i> {{ record.doctor_name or 'Attending Doctor' }}
+                </p>
+            </div>
+        </div>
+
+        <div class="vitals-section">
+            <h3><i class="fas fa-heartbeat"></i> Vital Signs</h3>
+            <div class="vitals-grid">
+                <div class="vital-item">
+                    <span class="vital-label">Blood Pressure</span>
+                    <span class="vital-value">{{ record.bp_systolic or '--' }}/{{ record.bp_diastolic or '--' }} <small>mmHg</small></span>
+                    {% if record.bp_systolic %}
+                    <span class="vital-status">
+                        {% if record.bp_systolic < 120 %}✅ Normal{% elif record.bp_systolic < 130 %}⚠️ Elevated{% else %}🔴 High{% endif %}
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="vital-item">
+                    <span class="vital-label">Oxygen Level (SpO2)</span>
+                    <span class="vital-value">{{ record.oxygen_level or '--' }} <small>%</small></span>
+                    {% if record.oxygen_level %}
+                    <span class="vital-status">
+                        {% if record.oxygen_level >= 95 %}✅ Normal{% elif record.oxygen_level >= 90 %}⚠️ Mild{% else %}🔴 Low{% endif %}
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="vital-item">
+                    <span class="vital-label">Blood Sugar</span>
+                    <span class="vital-value">{{ record.blood_sugar or '--' }} <small>mg/dL</small></span>
+                    {% if record.blood_sugar %}
+                    <span class="vital-status">
+                        {% if record.blood_sugar < 100 %}✅ Normal{% elif record.blood_sugar < 126 %}⚠️ Pre-diabetic{% else %}🔴 High{% endif %}
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="vital-item">
+                    <span class="vital-label">Weight</span>
+                    <span class="vital-value">{{ record.weight or '--' }} <small>kg</small></span>
+                </div>
+                <div class="vital-item">
+                    <span class="vital-label">Hemoglobin</span>
+                    <span class="vital-value">{{ record.blood_percentage or '--' }} <small>g/dL</small></span>
+                    {% if record.blood_percentage %}
+                    <span class="vital-status">
+                        {% if record.blood_percentage >= 12 %}✅ Normal{% else %}🔴 Low{% endif %}
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="vital-item">
+                    <span class="vital-label">Heart Rate</span>
+                    <span class="vital-value">{{ record.heart_rate or '--' }} <small>bpm</small></span>
+                    {% if record.heart_rate %}
+                    <span class="vital-status">
+                        {% if record.heart_rate >= 60 and record.heart_rate <= 100 %}✅ Normal{% elif record.heart_rate < 60 %}⚠️ Low{% else %}🔴 High{% endif %}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {% if record.diagnosis %}
+        <div class="diagnosis-section">
+            <h3><i class="fas fa-stethoscope"></i> Diagnosis</h3>
+            <div class="diagnosis-content">
+                {{ record.diagnosis }}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if record.notes %}
+        <div class="notes-section">
+            <h3><i class="fas fa-notes-medical"></i> Doctor's Notes</h3>
+            <div class="notes-content">
+                {{ record.notes }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.detail-page {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #1a73e8;
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    transition: color 0.3s;
+}
+
+.btn-back:hover {
+    color: #1557b0;
+}
+
+.detail-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.detail-header {
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+    color: #fff;
+    padding: 2rem;
+}
+
+.detail-hospital-info h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.detail-hospital-info h2 i {
+    margin-right: 0.5rem;
+}
+
+.detail-date, .detail-doctor {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 0.3rem;
+}
+
+.detail-date i, .detail-doctor i {
+    margin-right: 0.5rem;
+}
+
+.vitals-section, .diagnosis-section, .notes-section {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.vitals-section h3, .diagnosis-section h3, .notes-section h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.vitals-section h3 i, .diagnosis-section h3 i, .notes-section h3 i {
+    color: #1a73e8;
+    margin-right: 0.5rem;
+}
+
+.vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.vital-item {
+    background: #f8f9ff;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.vital-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+.vital-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.vital-value small {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #95a5a6;
+}
+
+.vital-status {
+    display: block;
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+}
+
+.diagnosis-content, .notes-content {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .vitals-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .vitals-grid {
+        grid-template-columns: 1fr;
+    }
+    .vitals-section, .diagnosis-section, .notes-section {
+        padding: 1rem;
+    }
+}
+</style>
+{% endblock %}

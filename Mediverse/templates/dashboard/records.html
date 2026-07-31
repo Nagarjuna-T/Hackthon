@@ -1,0 +1,245 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Medical Records - MediVerse{% endblock %}
+{% block content %}
+<div class="records-page">
+    <div class="page-title">
+        <i class="fas fa-notes-medical"></i> Medical Records
+    </div>
+
+    {% if records %}
+    <div class="records-timeline">
+        {% for record in records %}
+        <div class="record-card" onclick="window.location='{{ url_for('dashboard.record_detail', record_id=record.id) }}'">
+            <div class="record-date-badge">
+                <span class="date-day">{{ record.recorded_at.strftime('%d') }}</span>
+                <span class="date-month">{{ record.recorded_at.strftime('%b') }}</span>
+                <span class="date-year">{{ record.recorded_at.strftime('%Y') }}</span>
+            </div>
+            <div class="record-details">
+                <div class="record-header">
+                    <h3>{{ record.hospital or 'General Checkup' }}</h3>
+                    <span class="record-time">{{ record.recorded_at.strftime('%I:%M %p') }}</span>
+                </div>
+                <p class="record-doctor">
+                    <i class="fas fa-user-md"></i> {{ record.doctor_name or 'Doctor' }}
+                </p>
+                <div class="record-metrics">
+                    {% if record.bp_systolic %}
+                    <span class="metric-tag">
+                        <i class="fas fa-heartbeat"></i> BP: {{ record.bp_systolic }}/{{ record.bp_diastolic }}
+                    </span>
+                    {% endif %}
+                    {% if record.oxygen_level %}
+                    <span class="metric-tag">
+                        <i class="fas fa-lungs"></i> O2: {{ record.oxygen_level }}%
+                    </span>
+                    {% endif %}
+                    {% if record.blood_sugar %}
+                    <span class="metric-tag">
+                        <i class="fas fa-tint"></i> Sugar: {{ record.blood_sugar }}
+                    </span>
+                    {% endif %}
+                    {% if record.heart_rate %}
+                    <span class="metric-tag">
+                        <i class="fas fa-heart"></i> HR: {{ record.heart_rate }} bpm
+                    </span>
+                    {% endif %}
+                </div>
+                {% if record.diagnosis %}
+                <p class="record-diagnosis">
+                    <i class="fas fa-stethoscope"></i> {{ record.diagnosis[:100] }}{% if record.diagnosis|length > 100 %}...{% endif %}
+                </p>
+                {% endif %}
+            </div>
+            <div class="record-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">
+            <i class="fas fa-notes-medical"></i>
+        </div>
+        <h3>No Medical Records Found</h3>
+        <p>Your hospital visit records will appear here once you have your first checkup.</p>
+        <a href="{{ url_for('dashboard.bookings') }}" class="btn btn-primary">
+            <i class="fas fa-calendar-check"></i> Book an Appointment
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.records-page {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.records-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.record-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    gap: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    align-items: center;
+}
+
+.record-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    border-left: 4px solid #1a73e8;
+}
+
+.record-date-badge {
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    text-align: center;
+    min-width: 70px;
+    flex-shrink: 0;
+}
+
+.date-day {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.date-month {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.date-year {
+    display: block;
+    font-size: 0.65rem;
+    opacity: 0.8;
+}
+
+.record-details {
+    flex: 1;
+}
+
+.record-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.3rem;
+}
+
+.record-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.record-time {
+    font-size: 0.8rem;
+    color: #95a5a6;
+}
+
+.record-doctor {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-bottom: 0.5rem;
+}
+
+.record-doctor i {
+    color: #1a73e8;
+    margin-right: 0.3rem;
+}
+
+.record-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.metric-tag {
+    background: #f0f4ff;
+    color: #1a73e8;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.metric-tag i {
+    margin-right: 0.3rem;
+}
+
+.record-diagnosis {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+.record-diagnosis i {
+    color: #2ecc71;
+    margin-right: 0.3rem;
+}
+
+.record-arrow {
+    color: #bdc3c7;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    color: #bdc3c7;
+    margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.empty-state p {
+    color: #7f8c8d;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 576px) {
+    .record-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .record-date-badge {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        padding: 0.5rem 1rem;
+    }
+    .date-day, .date-month, .date-year {
+        display: inline;
+    }
+}
+</style>
+{% endblock %}

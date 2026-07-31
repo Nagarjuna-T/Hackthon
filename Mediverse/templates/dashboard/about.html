@@ -1,0 +1,313 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}About Us - MediVerse{% endblock %}
+{% block content %}
+<div class="about-page">
+    <div class="page-title">
+        <i class="fas fa-info-circle"></i> About MediVerse
+    </div>
+
+    <!-- About the App -->
+    <div class="about-section">
+        <div class="about-card main">
+            <div class="about-header">
+                <div class="app-logo">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <h2>MediVerse - Hospital Government of India</h2>
+                <p class="tagline">Integrated Healthcare Management System</p>
+            </div>
+            <div class="about-content">
+                <p>MediVerse is a comprehensive healthcare management platform developed by the Hospital Government of India. Our mission is to digitize and streamline healthcare services for citizens across the nation.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Guide -->
+    <div class="about-section">
+        <h3><i class="fas fa-compass"></i> App Features Guide</h3>
+        <div class="features-guide">
+            <div class="guide-card">
+                <div class="guide-icon"><i class="fas fa-home" style="color: #1a73e8;"></i></div>
+                <div class="guide-info">
+                    <h4>Home</h4>
+                    <p>View your health dashboard with real-time metrics including Blood Pressure, Oxygen Level, Blood Sugar, Weight, Hemoglobin, and Heart Rate.</p>
+                </div>
+            </div>
+            <div class="guide-card">
+                <div class="guide-icon"><i class="fas fa-notes-medical" style="color: #2ecc71;"></i></div>
+                <div class="guide-info">
+                    <h4>Records</h4>
+                    <p>Access your complete medical history. Click on any record to view detailed reports including vital signs, diagnosis, and doctor's notes.</p>
+                </div>
+            </div>
+            <div class="guide-card">
+                <div class="guide-icon"><i class="fas fa-calendar-check" style="color: #3498db;"></i></div>
+                <div class="guide-info">
+                    <h4>Bookings</h4>
+                    <p>Book appointments at your preferred hospitals. Select location, area, hospital, doctor, and time slot. Get instant confirmation.</p>
+                </div>
+            </div>
+            <div class="guide-card">
+                <div class="guide-icon"><i class="fas fa-bell" style="color: #f39c12;"></i></div>
+                <div class="guide-info">
+                    <h4>Notifications</h4>
+                    <p>Receive health checkup reminders, appointment confirmations, and important healthcare updates.</p>
+                </div>
+            </div>
+            <div class="guide-card">
+                <div class="guide-icon"><i class="fas fa-prescription" style="color: #9b59b6;"></i></div>
+                <div class="guide-info">
+                    <h4>Prescription</h4>
+                    <p>View your prescribed medications with dosage instructions, timing, and duration prescribed by your doctors.</p>
+                </div>
+            </div>
+            <div class="guide-card">
+                <div class="guide-icon"><i class="fas fa-cog" style="color: #e74c3c;"></i></div>
+                <div class="guide-info">
+                    <h4>Settings</h4>
+                    <p>Manage your profile, change password, and customize your app preferences.</p>
+                </div>
+            </div>
+            <div class="guide-card">
+                <div class="guide-icon"><i class="fas fa-user" style="color: #1abc9c;"></i></div>
+                <div class="guide-info">
+                    <h4>Profile</h4>
+                    <p>View and manage your personal information including contact details, blood group, and emergency contacts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hospital Information -->
+    <div class="about-section">
+        <h3><i class="fas fa-hospital-alt"></i> Our Hospitals</h3>
+        <div class="hospital-info">
+            <p>MediVerse is connected with a network of government and private hospitals across India. Our platform ensures seamless access to:</p>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Digital medical records across all connected hospitals</li>
+                <li><i class="fas fa-check-circle"></i> Easy appointment booking at any partner hospital</li>
+                <li><i class="fas fa-check-circle"></i> Secure sharing of health data between healthcare providers</li>
+                <li><i class="fas fa-check-circle"></i> 24/7 access to your complete medical history</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="about-section">
+        <h3><i class="fas fa-phone-alt"></i> Contact & Support</h3>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                    <h4>Emergency</h4>
+                    <p>108</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-headset"></i>
+                <div>
+                    <h4>Help Desk</h4>
+                    <p>1800-XXX-XXXX</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h4>Email</h4>
+                    <p>support@mediverse.gov.in</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-globe"></i>
+                <div>
+                    <h4>Website</h4>
+                    <p>www.mediverse.gov.in</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.about-page {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.about-section {
+    margin-bottom: 2rem;
+}
+
+.about-section h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.about-section h3 i {
+    color: #1a73e8;
+    margin-right: 0.5rem;
+}
+
+.about-card.main {
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+}
+
+.app-logo {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.about-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.about-header .tagline {
+    opacity: 0.9;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-content p {
+    opacity: 0.9;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.features-guide {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.guide-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.2rem;
+    display: flex;
+    gap: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+}
+
+.guide-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.guide-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background: #f8f9ff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guide-info h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.3rem;
+}
+
+.guide-info p {
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.hospital-info {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.hospital-info p {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.hospital-info ul {
+    list-style: none;
+    padding: 0;
+}
+
+.hospital-info ul li {
+    padding: 0.5rem 0;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.hospital-info ul li i {
+    color: #2ecc71;
+    margin-right: 0.5rem;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.contact-item {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.2rem;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+}
+
+.contact-item:hover {
+    transform: translateY(-3px);
+}
+
+.contact-item i {
+    font-size: 2rem;
+    color: #1a73e8;
+    margin-bottom: 0.5rem;
+}
+
+.contact-item h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.2rem;
+}
+
+.contact-item p {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .features-guide {
+        grid-template-columns: 1fr;
+    }
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}

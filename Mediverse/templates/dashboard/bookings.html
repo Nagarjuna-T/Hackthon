@@ -1,0 +1,508 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Book Appointment - MediVerse{% endblock %}
+{% block content %}
+<div class="bookings-page">
+    <div class="page-title">
+        <i class="fas fa-calendar-check"></i> Book an Appointment
+    </div>
+
+    <div class="booking-layout">
+        <!-- Booking Form -->
+        <div class="booking-form-card">
+            <h3><i class="fas fa-pen"></i> New Appointment</h3>
+            <form id="bookingForm" class="booking-form">
+                <div class="form-group">
+                    <label for="location">
+                        <i class="fas fa-map-marker-alt"></i> Location
+                    </label>
+                    <input type="text" id="location" name="location" class="form-control" 
+                           placeholder="Type your city/location..." required autocomplete="off">
+                    <div id="locationSuggestions" class="suggestions-box"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="area">
+                        <i class="fas fa-building"></i> Area
+                    </label>
+                    <select id="area" name="area" class="form-control" required disabled>
+                        <option value="">Select location first</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="hospital_name">
+                        <i class="fas fa-hospital"></i> Hospital
+                    </label>
+                    <select id="hospital_name" name="hospital_name" class="form-control" required disabled>
+                        <option value="">Select area first</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctor">
+                        <i class="fas fa-user-md"></i> Doctor
+                    </label>
+                    <select id="doctor" name="doctor" class="form-control" required disabled>
+                        <option value="">Select hospital first</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="date">
+                                <i class="fas fa-calendar-day"></i> Date
+                            </label>
+                            <input type="date" id="date" name="date" class="form-control" required
+                                   min="{{ now().strftime('%Y-%m-%d') }}">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="time_slot">
+                                <i class="fas fa-clock"></i> Time Slot
+                            </label>
+                            <select id="time_slot" name="time_slot" class="form-control" required disabled>
+                                <option value="">Select date first</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-book">
+                    <i class="fas fa-check-circle"></i> Book / Check Appointment
+                </button>
+            </form>
+        </div>
+
+        <!-- Previous Bookings -->
+        <div class="booking-history-card">
+            <h3><i class="fas fa-history"></i> Your Appointments</h3>
+            {% if bookings %}
+            <div class="booking-list">
+                {% for booking in bookings %}
+                <div class="booking-item {% if booking.status == 'cancelled' %}cancelled{% endif %}">
+                    <div class="booking-status {{ booking.status }}">
+                        <i class="fas {% if booking.status == 'confirmed' %}fa-check-circle{% elif booking.status == 'cancelled' %}fa-times-circle{% else %}fa-clock{% endif %}"></i>
+                    </div>
+                    <div class="booking-info">
+                        <h4>{{ booking.hospital_name }}</h4>
+                        <p><i class="fas fa-user-md"></i> Dr. {{ booking.doctor.full_name if booking.doctor else 'N/A' }}</p>
+                        <p><i class="fas fa-calendar-alt"></i> {{ booking.date.strftime('%d %b %Y') }} at {{ booking.time_slot }}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> {{ booking.location }}, {{ booking.area }}</p>
+                    </div>
+                    <span class="booking-status-label {{ booking.status }}">
+                        {{ booking.status|title }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-bookings">
+                <i class="fas fa-calendar-plus"></i>
+                <p>No appointments yet. Book your first one above!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Booking Result Modal -->
+<div class="modal fade" id="bookingResultModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-4">
+                <div id="bookingResultIcon" class="result-icon">
+                    <i class="fas fa-check-circle" style="font-size: 4rem; color: #2ecc71;"></i>
+                </div>
+                <h4 id="bookingResultTitle" class="mt-3">Booking Accepted!</h4>
+                <p id="bookingResultMessage" class="text-muted"></p>
+                <button type="button" class="btn btn-primary mt-3" data-bs-dismiss="modal">
+                    <i class="fas fa-thumbs-up"></i> OK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bookings-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.booking-form-card, .booking-history-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.booking-form-card h3, .booking-history-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+}
+
+.booking-form-card h3 i, .booking-history-card h3 i {
+    color: #1a73e8;
+    margin-right: 0.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #2c3e50;
+    margin-bottom: 0.4rem;
+}
+
+.form-group label i {
+    color: #1a73e8;
+    margin-right: 0.3rem;
+}
+
+.form-control {
+    padding: 0.7rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+}
+
+.suggestions-box {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    z-index: 100;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.suggestion-item {
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-size: 0.9rem;
+}
+
+.suggestion-item:hover {
+    background: #f0f4ff;
+}
+
+.btn-book {
+    width: 100%;
+    padding: 0.8rem;
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+}
+
+.btn-book:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(26, 115, 232, 0.3);
+}
+
+/* Booking History */
+.booking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.booking-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f8f9ff;
+    border-radius: 12px;
+    transition: all 0.3s;
+}
+
+.booking-item.cancelled {
+    opacity: 0.7;
+}
+
+.booking-status {
+    font-size: 1.5rem;
+}
+
+.booking-status.confirmed { color: #2ecc71; }
+.booking-status.pending { color: #f39c12; }
+.booking-status.cancelled { color: #e74c3c; }
+
+.booking-info h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.3rem;
+}
+
+.booking-info p {
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    margin-bottom: 0.1rem;
+}
+
+.booking-info p i {
+    width: 16px;
+    color: #1a73e8;
+}
+
+.booking-status-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    height: fit-content;
+    white-space: nowrap;
+}
+
+.booking-status-label.confirmed {
+    background: #e8f5e9;
+    color: #2ecc71;
+}
+
+.booking-status-label.pending {
+    background: #fff3e0;
+    color: #f39c12;
+}
+
+.booking-status-label.cancelled {
+    background: #ffebee;
+    color: #e74c3c;
+}
+
+.empty-bookings {
+    text-align: center;
+    padding: 2rem;
+    color: #95a5a6;
+}
+
+.empty-bookings i {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const locationInput = document.getElementById('location');
+    const suggestionsBox = document.getElementById('locationSuggestions');
+    const areaSelect = document.getElementById('area');
+    const hospitalSelect = document.getElementById('hospital_name');
+    const doctorSelect = document.getElementById('doctor');
+    const dateInput = document.getElementById('date');
+    const timeSlotSelect = document.getElementById('time_slot');
+    const bookingForm = document.getElementById('bookingForm');
+    let selectedLocation = '';
+    let selectedHospitalId = null;
+
+    // Location autocomplete
+    let debounceTimer;
+    locationInput.addEventListener('input', function() {
+        clearTimeout(debounceTimer);
+        const query = this.value;
+        if (query.length < 1) {
+            suggestionsBox.style.display = 'none';
+            return;
+        }
+        debounceTimer = setTimeout(() => {
+            fetch(`/dashboard/api/search-locations?q=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(data => {
+                    suggestionsBox.innerHTML = '';
+                    data.locations.forEach(loc => {
+                        const div = document.createElement('div');
+                        div.className = 'suggestion-item';
+                        div.innerHTML = `<i class="fas fa-map-marker-alt"></i> ${loc}`;
+                        div.onclick = function() {
+                            locationInput.value = loc;
+                            selectedLocation = loc;
+                            suggestionsBox.style.display = 'none';
+                            loadAreas(loc);
+                        };
+                        suggestionsBox.appendChild(div);
+                    });
+                    suggestionsBox.style.display = data.locations.length > 0 ? 'block' : 'none';
+                });
+        }, 300);
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.form-group')) {
+            suggestionsBox.style.display = 'none';
+        }
+    });
+
+    // Load areas
+    function loadAreas(location) {
+        areaSelect.disabled = true;
+        areaSelect.innerHTML = '<option value="">Loading areas...</option>';
+        hospitalSelect.disabled = true;
+        hospitalSelect.innerHTML = '<option value="">Select area first</option>';
+        doctorSelect.disabled = true;
+        doctorSelect.innerHTML = '<option value="">Select hospital first</option>';
+
+        fetch(`/dashboard/api/areas/${encodeURIComponent(location)}`)
+            .then(res => res.json())
+            .then(data => {
+                areaSelect.innerHTML = '<option value="">Select area</option>';
+                data.areas.forEach(area => {
+                    areaSelect.innerHTML += `<option value="${area}">${area}</option>`;
+                });
+                areaSelect.disabled = false;
+            });
+    }
+
+    // Load hospitals when area changes
+    areaSelect.addEventListener('change', function() {
+        const area = this.value;
+        if (!area) {
+            hospitalSelect.disabled = true;
+            hospitalSelect.innerHTML = '<option value="">Select area first</option>';
+            return;
+        }
+        hospitalSelect.disabled = true;
+        hospitalSelect.innerHTML = '<option value="">Loading hospitals...</option>';
+        doctorSelect.disabled = true;
+        doctorSelect.innerHTML = '<option value="">Select hospital first</option>';
+
+        fetch(`/dashboard/api/hospitals/${encodeURIComponent(area)}`)
+            .then(res => res.json())
+            .then(data => {
+                hospitalSelect.innerHTML = '<option value="">Select hospital</option>';
+                data.hospitals.forEach(h => {
+                    hospitalSelect.innerHTML += `<option value="${h.id}">${h.name}</option>`;
+                });
+                hospitalSelect.disabled = false;
+            });
+    });
+
+    // Load doctors when hospital changes
+    hospitalSelect.addEventListener('change', function() {
+        const hospitalId = this.value;
+        selectedHospitalId = hospitalId;
+        if (!hospitalId) {
+            doctorSelect.disabled = true;
+            doctorSelect.innerHTML = '<option value="">Select hospital first</option>';
+            return;
+        }
+        doctorSelect.disabled = true;
+        doctorSelect.innerHTML = '<option value="">Loading doctors...</option>';
+
+        fetch(`/dashboard/api/doctors/${hospitalId}`)
+            .then(res => res.json())
+            .then(data => {
+                doctorSelect.innerHTML = '<option value="">Select doctor</option>';
+                data.doctors.forEach(d => {
+                    doctorSelect.innerHTML += `<option value="${d.id}">Dr. ${d.name} (${d.specialization})</option>`;
+                });
+                doctorSelect.disabled = false;
+            });
+    });
+
+    // Load time slots when date changes
+    dateInput.addEventListener('change', function() {
+        const doctorId = doctorSelect.value;
+        const date = this.value;
+        if (!doctorId || !date) {
+            timeSlotSelect.disabled = true;
+            timeSlotSelect.innerHTML = '<option value="">Select doctor and date</option>';
+            return;
+        }
+        loadTimeSlots(doctorId, date);
+    });
+
+    doctorSelect.addEventListener('change', function() {
+        if (dateInput.value && this.value) {
+            loadTimeSlots(this.value, dateInput.value);
+        }
+    });
+
+    function loadTimeSlots(doctorId, date) {
+        timeSlotSelect.disabled = true;
+        timeSlotSelect.innerHTML = '<option value="">Loading slots...</option>';
+
+        fetch(`/dashboard/api/slots/${doctorId}/${date}`)
+            .then(res => res.json())
+            .then(data => {
+                timeSlotSelect.innerHTML = '<option value="">Select time slot</option>';
+                data.slots.forEach(slot => {
+                    timeSlotSelect.innerHTML += `<option value="${slot}">${slot}</option>`;
+                });
+                timeSlotSelect.disabled = false;
+            });
+    }
+
+    // Handle form submission
+    bookingForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        formData.append('doctor_id', doctorSelect.value);
+
+        fetch('/dashboard/bookings', {
+            method: 'POST',
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            const modal = new bootstrap.Modal(document.getElementById('bookingResultModal'));
+            const icon = document.getElementById('bookingResultIcon');
+            const title = document.getElementById('bookingResultTitle');
+            const message = document.getElementById('bookingResultMessage');
+
+            if (data.status === 'accepted') {
+                icon.innerHTML = '<i class="fas fa-check-circle" style="font-size: 4rem; color: #2ecc71;"></i>';
+                title.textContent = 'Booking Accepted! ✅';
+                title.style.color = '#2ecc71';
+            } else {
+                icon.innerHTML = '<i class="fas fa-times-circle" style="font-size: 4rem; color: #e74c3c;"></i>';
+                title.textContent = 'Booking Denied ❌';
+                title.style.color = '#e74c3c';
+            }
+            message.textContent = data.message;
+            modal.show();
+        });
+    });
+});
+</script>
+{% endblock %}

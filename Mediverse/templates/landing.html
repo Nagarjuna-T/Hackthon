@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+{% block title %}MediVerse - Healthcare Portal{% endblock %}
+{% block content %}
+<div class="landing-page">
+    <!-- Header -->
+    <header class="landing-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="logo-section">
+                        <img src="{{ url_for('static', filename='images/hospital_logo.png') }}" alt="Hospital Logo" class="hospital-logo" onerror="this.style.display='none'">
+                        <div class="logo-text">
+                            <h1 class="hospital-name">🏥 Hospital Government of India</h1>
+                            <p class="tagline">Your Health, Our Priority</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="emergency-note">
+                        <i class="fas fa-phone-alt"></i> Emergency: 108
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="hero-title">Welcome to MediVerse</h2>
+                    <p class="hero-subtitle">Integrated Healthcare Management System</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Role Selection Cards -->
+    <section class="role-section">
+        <div class="container">
+            <div class="row justify-content-center g-4">
+                <!-- Patient Card -->
+                <div class="col-md-4 col-lg-3">
+                    <a href="{{ url_for('auth.patient_login') }}" class="text-decoration-none">
+                        <div class="role-card patient-card">
+                            <div class="role-icon">
+                                <i class="fas fa-user-injured"></i>
+                            </div>
+                            <h3 class="role-title">Patient</h3>
+                            <p class="role-desc">Access your health records, book appointments, and manage your healthcare</p>
+                            <span class="role-btn">Login / Register</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Doctor Card -->
+                <div class="col-md-4 col-lg-3">
+                    <a href="{{ url_for('auth.doctor_login') }}" class="text-decoration-none">
+                        <div class="role-card doctor-card">
+                            <div class="role-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h3 class="role-title">Doctor</h3>
+                            <p class="role-desc">Manage patients, view schedules, and access medical records</p>
+                            <span class="role-btn">Login</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Admin Card -->
+                <div class="col-md-4 col-lg-3">
+                    <a href="{{ url_for('auth.admin_login') }}" class="text-decoration-none">
+                        <div class="role-card admin-card">
+                            <div class="role-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <h3 class="role-title">Admin</h3>
+                            <p class="role-desc">System administration, user management, and hospital operations</p>
+                            <span class="role-btn">Login</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h3 class="section-title text-center mb-5">Our Services</h3>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-notes-medical"></i>
+                        <h4>Digital Records</h4>
+                        <p>Access your complete medical history anytime, anywhere</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h4>Easy Booking</h4>
+                        <p>Book appointments with doctors at your preferred hospitals</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-prescription"></i>
+                        <h4>Prescriptions</h4>
+                        <p>View and manage your prescriptions digitally</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="container">
+            <p>&copy; 2024 Hospital Government of India - MediVerse. All rights reserved.</p>
+        </div>
+    </footer>
+</div>
+
+<style>
+.landing-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Poppins', sans-serif;
+}
+
+.landing-header {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1rem 0;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.hospital-logo {
+    height: 60px;
+    width: auto;
+}
+
+.hospital-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.tagline {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+.emergency-note {
+    color: #e74c3c;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.hero-section {
+    padding: 3rem 0 2rem;
+}
+
+.hero-title {
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.hero-subtitle {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.2rem;
+}
+
+.role-section {
+    padding: 2rem 0;
+}
+
+.role-card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    height: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.role-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.role-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.patient-card .role-icon { color: #3498db; }
+.patient-card .role-btn { background: #3498db; color: #fff; }
+.patient-card:hover { border-bottom: 4px solid #3498db; }
+
+.doctor-card .role-icon { color: #2ecc71; }
+.doctor-card .role-btn { background: #2ecc71; color: #fff; }
+.doctor-card:hover { border-bottom: 4px solid #2ecc71; }
+
+.admin-card .role-icon { color: #e74c3c; }
+.admin-card .role-btn { background: #e74c3c; color: #fff; }
+.admin-card:hover { border-bottom: 4px solid #e74c3c; }
+
+.role-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.role-desc {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.role-btn {
+    display: inline-block;
+    padding: 0.6rem 2rem;
+    border-radius: 25px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.features-section {
+    padding: 4rem 0;
+    background: rgba(255,255,255,0.1);
+}
+
+.section-title {
+    color: #fff;
+    font-weight: 600;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.9);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.feature-card:hover {
+    transform: scale(1.05);
+}
+
+.feature-card i {
+    font-size: 2.5rem;
+    color: #667eea;
+    margin-bottom: 1rem;
+}
+
+.feature-card h4 {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.feature-card p {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.landing-footer {
+    background: rgba(0,0,0,0.3);
+    color: rgba(255,255,255,0.8);
+    padding: 1.5rem 0;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .hero-title { font-size: 1.8rem; }
+    .hospital-name { font-size: 1rem; }
+    .role-card { padding: 2rem 1.5rem; }
+}
+</style>
+{% endblock %}
+

@@ -1,0 +1,263 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}My Profile - MediVerse{% endblock %}
+{% block content %}
+<div class="profile-page">
+    <div class="page-title">
+        <i class="fas fa-user"></i> My Profile
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-cover">
+            <div class="profile-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="profile-name-section">
+                <h2>{{ current_user.full_name }}</h2>
+                <span class="profile-role-badge {{ current_user.role }}">
+                    <i class="fas {% if current_user.role == 'patient' %}fa-user-injured{% elif current_user.role == 'doctor' %}fa-user-md{% else %}fa-user-shield{% endif %}"></i>
+                    {{ current_user.role|title }}
+                </span>
+            </div>
+        </div>
+
+        <div class="profile-body">
+            <div class="info-section">
+                <h3><i class="fas fa-address-card"></i> Personal Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Full Name</span>
+                        <span class="info-value">{{ current_user.full_name }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Phone Number</span>
+                        <span class="info-value">{{ current_user.phone or 'Not set' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email</span>
+                        <span class="info-value">{{ current_user.email or 'Not set' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Member Since</span>
+                        <span class="info-value">{{ current_user.created_at.strftime('%B %d, %Y') if current_user.created_at else 'N/A' }}</span>
+                    </div>
+                </div>
+            </div>
+
+            {% if current_user.role == 'patient' and current_user.patient_profile %}
+            {% set profile = current_user.patient_profile %}
+            <div class="info-section">
+                <h3><i class="fas fa-heartbeat"></i> Health Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Age</span>
+                        <span class="info-value">{{ profile.age or 'Not set' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Gender</span>
+                        <span class="info-value">{% if profile.gender == 'M' %}Male{% elif profile.gender == 'F' %}Female{% elif profile.gender == 'Other' %}Other{% else %}Not set{% endif %}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Blood Group</span>
+                        <span class="info-value">{{ profile.blood_group or 'Not set' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Emergency Contact</span>
+                        <span class="info-value">{{ profile.emergency_contact or 'Not set' }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="info-section">
+                <h3><i class="fas fa-map-marker-alt"></i> Address</h3>
+                <p class="address-text">{{ profile.address or 'No address added yet.' }}</p>
+            </div>
+            {% endif %}
+
+            {% if current_user.role == 'doctor' and current_user.doctor_profile %}
+            {% set profile = current_user.doctor_profile %}
+            <div class="info-section">
+                <h3><i class="fas fa-briefcase"></i> Professional Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Specialization</span>
+                        <span class="info-value">{{ profile.specialization or 'Not set' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Hospital</span>
+                        <span class="info-value">{{ profile.hospital or 'Not set' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">License No.</span>
+                        <span class="info-value">{{ profile.license_no or 'Not set' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Experience</span>
+                        <span class="info-value">{{ profile.experience_years or '0' }} years</span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="profile-actions">
+                <a href="{{ url_for('dashboard.settings') }}" class="btn btn-primary">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </a>
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.profile-page {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.profile-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.profile-cover {
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    text-align: center;
+}
+
+.profile-avatar {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+}
+
+.profile-name-section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.profile-role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1.2rem;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.profile-role-badge.patient {
+    background: rgba(52, 152, 219, 0.3);
+}
+
+.profile-role-badge.doctor {
+    background: rgba(46, 204, 113, 0.3);
+}
+
+.profile-role-badge.admin {
+    background: rgba(231, 76, 60, 0.3);
+}
+
+.profile-body {
+    padding: 2rem;
+}
+
+.info-section {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.info-section:last-of-type {
+    border-bottom: none;
+}
+
+.info-section h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.info-section h3 i {
+    color: #1a73e8;
+    margin-right: 0.5rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.info-item {
+    background: #f8f9ff;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.info-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #7f8c8d;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.3rem;
+}
+
+.info-value {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.address-text {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.profile-actions .btn {
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.profile-actions .btn-primary {
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+    border: none;
+}
+
+.profile-actions .btn-outline-danger {
+    border: 2px solid #e74c3c;
+    color: #e74c3c;
+}
+
+.profile-actions .btn-outline-danger:hover {
+    background: #e74c3c;
+    color: #fff;
+}
+
+@media (max-width: 576px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    .profile-actions {
+        flex-direction: column;
+    }
+}
+</style>
+{% endblock %}

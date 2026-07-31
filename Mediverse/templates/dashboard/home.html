@@ -1,0 +1,428 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block title %}Home - MediVerse{% endblock %}
+{% block content %}
+<div class="home-page">
+    <div class="page-title">
+        <i class="fas fa-chart-line"></i> Health Dashboard
+    </div>
+
+    <!-- Welcome Card -->
+    <div class="welcome-card">
+        <div class="welcome-text">
+            <h2>Welcome back, {{ current_user.full_name }}! 👋</h2>
+            <p>Here's your latest health summary</p>
+        </div>
+        <div class="welcome-date">
+            <i class="fas fa-calendar-alt"></i> {{ now().strftime('%B %d, %Y') }}
+        </div>
+    </div>
+
+    <!-- Health Metrics Grid (6 boxes) -->
+    <div class="metrics-grid">
+        <!-- BP (Blood Pressure) -->
+        <div class="metric-card bp-card">
+            <div class="metric-icon">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <div class="metric-info">
+                <h3>Blood Pressure</h3>
+                <div class="metric-value">
+                    {% if latest_record and latest_record.bp_systolic %}
+                        {{ latest_record.bp_systolic }}/{{ latest_record.bp_diastolic }}
+                    {% else %}
+                        120/80
+                    {% endif %}
+                    <span class="metric-unit">mmHg</span>
+                </div>
+                <div class="metric-status">
+                    {% if latest_record and latest_record.bp_systolic %}
+                        {% if latest_record.bp_systolic < 120 %}
+                            <span class="status-normal">Normal</span>
+                        {% elif latest_record.bp_systolic < 130 %}
+                            <span class="status-elevated">Elevated</span>
+                        {% else %}
+                            <span class="status-high">High</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="status-normal">Normal</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- O2 Level -->
+        <div class="metric-card o2-card">
+            <div class="metric-icon">
+                <i class="fas fa-lungs"></i>
+            </div>
+            <div class="metric-info">
+                <h3>Oxygen Level</h3>
+                <div class="metric-value">
+                    {% if latest_record and latest_record.oxygen_level %}
+                        {{ latest_record.oxygen_level }}
+                    {% else %}
+                        98.0
+                    {% endif %}
+                    <span class="metric-unit">%</span>
+                </div>
+                <div class="metric-status">
+                    {% if latest_record and latest_record.oxygen_level %}
+                        {% if latest_record.oxygen_level >= 95 %}
+                            <span class="status-normal">Normal</span>
+                        {% elif latest_record.oxygen_level >= 90 %}
+                            <span class="status-elevated">Mild</span>
+                        {% else %}
+                            <span class="status-high">Low</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="status-normal">Normal</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Sugar Percentage -->
+        <div class="metric-card sugar-card">
+            <div class="metric-icon">
+                <i class="fas fa-tint"></i>
+            </div>
+            <div class="metric-info">
+                <h3>Blood Sugar</h3>
+                <div class="metric-value">
+                    {% if latest_record and latest_record.blood_sugar %}
+                        {{ latest_record.blood_sugar }}
+                    {% else %}
+                        98.0
+                    {% endif %}
+                    <span class="metric-unit">mg/dL</span>
+                </div>
+                <div class="metric-status">
+                    {% if latest_record and latest_record.blood_sugar %}
+                        {% if latest_record.blood_sugar < 100 %}
+                            <span class="status-normal">Normal</span>
+                        {% elif latest_record.blood_sugar < 126 %}
+                            <span class="status-elevated">Pre-diabetic</span>
+                        {% else %}
+                            <span class="status-high">High</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="status-normal">Normal</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Weight -->
+        <div class="metric-card weight-card">
+            <div class="metric-icon">
+                <i class="fas fa-weight"></i>
+            </div>
+            <div class="metric-info">
+                <h3>Weight</h3>
+                <div class="metric-value">
+                    {% if latest_record and latest_record.weight %}
+                        {{ latest_record.weight }}
+                    {% else %}
+                        72.0
+                    {% endif %}
+                    <span class="metric-unit">kg</span>
+                </div>
+                <div class="metric-status">
+                    {% if latest_record and latest_record.weight %}
+                        <span class="status-normal">Recorded</span>
+                    {% else %}
+                        <span class="status-normal">Normal</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Blood Percentage -->
+        <div class="metric-card blood-card">
+            <div class="metric-icon">
+                <i class="fas fa-blood"></i>
+            </div>
+            <div class="metric-info">
+                <h3>Hemoglobin</h3>
+                <div class="metric-value">
+                    {% if latest_record and latest_record.blood_percentage %}
+                        {{ latest_record.blood_percentage }}
+                    {% else %}
+                        14.0
+                    {% endif %}
+                    <span class="metric-unit">g/dL</span>
+                </div>
+                <div class="metric-status">
+                    {% if latest_record and latest_record.blood_percentage %}
+                        {% if latest_record.blood_percentage >= 12 %}
+                            <span class="status-normal">Normal</span>
+                        {% else %}
+                            <span class="status-high">Low</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="status-normal">Normal</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Heart Rate -->
+        <div class="metric-card heart-card">
+            <div class="metric-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="metric-info">
+                <h3>Heart Rate</h3>
+                <div class="metric-value">
+                    {% if latest_record and latest_record.heart_rate %}
+                        {{ latest_record.heart_rate }}
+                    {% else %}
+                        72
+                    {% endif %}
+                    <span class="metric-unit">bpm</span>
+                </div>
+                <div class="metric-status">
+                    {% if latest_record and latest_record.heart_rate %}
+                        {% if latest_record.heart_rate >= 60 and latest_record.heart_rate <= 100 %}
+                            <span class="status-normal">Normal</span>
+                        {% elif latest_record.heart_rate < 60 %}
+                            <span class="status-elevated">Low</span>
+                        {% else %}
+                            <span class="status-high">High</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="status-normal">Normal</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Records -->
+    <div class="recent-section">
+        <h3><i class="fas fa-history"></i> Recent Health Records</h3>
+        {% if all_records %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Hospital</th>
+                        <th>Doctor</th>
+                        <th>BP</th>
+                        <th>O2</th>
+                        <th>Sugar</th>
+                        <th>Heart Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in all_records %}
+                    <tr {% if not show_sample_records %}onclick="window.location='{{ url_for('dashboard.record_detail', record_id=record.id) }}'" style="cursor: pointer;"{% endif %}>
+                        <td>{{ record.recorded_at.strftime('%d %b %Y, %I:%M %p') if record.recorded_at else 'N/A' }}</td>
+                        <td>{{ record.hospital or 'N/A' }}</td>
+                        <td>{{ record.doctor_name or 'N/A' }}</td>
+                        <td>{{ record.bp_systolic or '--' }}/{{ record.bp_diastolic or '--' }}</td>
+                        <td>{{ record.oxygen_level or '--' }}%</td>
+                        <td>{{ record.blood_sugar or '--' }}</td>
+                        <td>{{ record.heart_rate or '--' }} bpm</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% if show_sample_records %}
+            <div class="sample-note">
+                <small>Sample health records shown for demonstration. Your real medical records will appear here after your first checkup.</small>
+            </div>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-notes-medical"></i>
+            <p>No health records yet. Visit a hospital to get your first checkup!</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.home-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.welcome-card {
+    background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.welcome-text h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.welcome-text p {
+    opacity: 0.9;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.welcome-date {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.metric-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.metric-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.bp-card .metric-icon { background: #fff0f0; color: #e74c3c; }
+.o2-card .metric-icon { background: #e8f5e9; color: #2ecc71; }
+.sugar-card .metric-icon { background: #fff3e0; color: #f39c12; }
+.weight-card .metric-icon { background: #e3f2fd; color: #3498db; }
+.blood-card .metric-icon { background: #fce4ec; color: #e91e63; }
+.heart-card .metric-icon { background: #fce4ec; color: #e74c3c; }
+
+.metric-info { flex: 1; }
+
+.metric-info h3 {
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metric-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #2c3e50;
+    line-height: 1.2;
+}
+
+.metric-unit {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #95a5a6;
+    margin-left: 0.3rem;
+}
+
+.metric-status {
+    margin-top: 0.3rem;
+}
+
+.status-normal { color: #2ecc71; font-size: 0.75rem; font-weight: 500; }
+.status-elevated { color: #f39c12; font-size: 0.75rem; font-weight: 500; }
+.status-high { color: #e74c3c; font-size: 0.75rem; font-weight: 500; }
+.status-pending { color: #95a5a6; font-size: 0.75rem; font-weight: 500; }
+
+/* Recent Section */
+.recent-section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.recent-section h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.recent-section h3 i {
+    color: #1a73e8;
+    margin-right: 0.5rem;
+}
+
+.recent-section .table {
+    margin: 0;
+}
+
+.recent-section .table th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #7f8c8d;
+    font-weight: 600;
+    border-bottom: 2px solid #f0f2f5;
+}
+
+.recent-section .table td {
+    font-size: 0.9rem;
+    vertical-align: middle;
+    color: #2c3e50;
+}
+
+.recent-section .table tr:hover {
+    background: #f8f9ff;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #95a5a6;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #bdc3c7;
+}
+
+@media (max-width: 992px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+    .welcome-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+}
+</style>
+{% endblock %}
